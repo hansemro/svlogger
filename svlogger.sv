@@ -70,7 +70,7 @@ class svlogger;
 
     // Internal function to log into console and/or log file
     // Internal use only
-    task _log_text(string text);
+    function void _log_text(string text);
     begin
         string t_text;
         if (this.route==`SVL_ROUTE_TERM || this.route==`SVL_ROUTE_ALL) begin
@@ -81,18 +81,18 @@ class svlogger;
             $fwrite(this.f, t_text);
         end
     end
-    endtask
+    endfunction
 
     // Just write a message without any formatting neither time printed
     // Could be used for further explanation of a previous debug/info ...
-    task msg(string text);
+    function void msg(string text);
     begin
         _log_text(text);
     end
-    endtask
+    endfunction
 
     // Print a debug message, in white
-    task debug(string text);
+    function void debug(string text);
     begin
         if (this.verbosity<`SVL_VERBOSE_INFO && this.verbosity>`SVL_VERBOSE_OFF) begin
             string t_text;
@@ -100,10 +100,10 @@ class svlogger;
             _log_text(t_text);
         end
     end
-    endtask
+    endfunction
 
     // Print an info message, in blue
-    task info(string text);
+    function void info(string text);
     begin
         if (this.verbosity<`SVL_VERBOSE_WARNING && this.verbosity>`SVL_VERBOSE_OFF) begin
             string t_text;
@@ -111,10 +111,10 @@ class svlogger;
             _log_text(t_text);
         end
     end
-    endtask
+    endfunction
 
     // Print a warning message, in yellow
-    task warning(string text);
+    function void warning(string text);
     begin
         if (this.verbosity<`SVL_VERBOSE_CRITICAL && this.verbosity>`SVL_VERBOSE_OFF) begin
             string t_text;
@@ -122,10 +122,10 @@ class svlogger;
             _log_text(t_text);
         end
     end
-    endtask
+    endfunction
 
     // Print a critical message, in pink
-    task critical(string text);
+    function void critical(string text);
     begin
         if (this.verbosity<`SVL_VERBOSE_ERROR && this.verbosity>`SVL_VERBOSE_OFF) begin
             string t_text;
@@ -133,10 +133,10 @@ class svlogger;
             _log_text(t_text);
         end
     end
-    endtask
+    endfunction
 
     // Print an error message, in red
-    task error(string text);
+    function void error(string text);
     begin
         if (this.verbosity<`SVL_VERBOSE_ERROR+1 && this.verbosity>`SVL_VERBOSE_OFF) begin
             string t_text;
@@ -144,7 +144,7 @@ class svlogger;
             _log_text(t_text);
         end
     end
-    endtask
+    endfunction
 
 endclass
 `endif
